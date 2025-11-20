@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: transaction-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+      - ./configs:/app/configs
+      - ./evaluation:/app/evaluation
+    environment:
+      - MODEL_PATH=model/model.pkl
+      - TAXONOMY_PATH=configs/taxonomy.yaml
+      - LOG_LEVEL=INFO
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: transaction-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+      - ./configs:/app/configs
+      - ./evaluation:/app/evaluation
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    restart: unless-stopped
+    depends_on:
+      - api
+
+networks:
+  default:
+    name: transaction-network

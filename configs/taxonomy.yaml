@@ -1,0 +1,131 @@
+categories:
+  - name: "Food & Dining"
+    keywords:
+      - "swiggy"
+      - "zomato"
+      - "foodpanda"
+      - "ubereats"
+      - "dominos"
+      - "pizza"
+      - "mcdonald"
+      - "kfc"
+      - "subway"
+      - "restaurant"
+      - "cafe"
+      - "starbucks"
+      - "dunkin"
+      - "food"
+      - "dining"
+    weight: 1.2
+
+  - name: "Shopping"
+    keywords:
+      - "amazon"
+      - "flipkart"
+      - "myntra"
+      - "ajio"
+      - "meesho"
+      - "snapdeal"
+      - "ebay"
+      - "shopping"
+      - "retail"
+      - "store"
+      - "mall"
+      - "fashion"
+      - "clothing"
+    weight: 1.0
+
+  - name: "Groceries"
+    keywords:
+      - "bigbasket"
+      - "grofers"
+      - "blinkit"
+      - "dunzo"
+      - "jiomart"
+      - "dmart"
+      - "reliance"
+      - "fresh"
+      - "grocery"
+      - "supermarket"
+      - "vegetables"
+      - "fruits"
+    weight: 1.1
+
+  - name: "Transportation"
+    keywords:
+      - "uber"
+      - "ola"
+      - "rapido"
+      - "metro"
+      - "railway"
+      - "irctc"
+      - "bus"
+      - "taxi"
+      - "cab"
+      - "transport"
+      - "travel"
+      - "ride"
+    weight: 1.0
+
+  - name: "Fuel"
+    keywords:
+      - "petrol"
+      - "diesel"
+      - "fuel"
+      - "gas"
+      - "hp"
+      - "iocl"
+      - "bpcl"
+      - "shell"
+      - "essar"
+      - "pump"
+    weight: 1.3
+
+  - name: "Utilities"
+    keywords:
+      - "electricity"
+      - "water"
+      - "gas"
+      - "bill"
+      - "recharge"
+      - "mobile"
+      - "broadband"
+      - "internet"
+      - "airtel"
+      - "jio"
+      - "vodafone"
+      - "bsnl"
+      - "utility"
+    weight: 1.0
+
+  - name: "Entertainment"
+    keywords:
+      - "netflix"
+      - "prime"
+      - "hotstar"
+      - "spotify"
+      - "youtube"
+      - "movie"
+      - "cinema"
+      - "pvr"
+      - "inox"
+      - "bookmyshow"
+      - "entertainment"
+      - "subscription"
+      - "gaming"
+    weight: 1.0
+
+# Rule matching configuration
+rule_config:
+  min_confidence: 0.85
+  case_sensitive: false
+  partial_match: true
+
+# Model fusion weights
+fusion_weights:
+  rule_score: 0.4
+  classifier_score: 0.4
+  similarity_score: 0.2
+
+# Similarity threshold for "similar examples"
+similarity_threshold: 0.75
